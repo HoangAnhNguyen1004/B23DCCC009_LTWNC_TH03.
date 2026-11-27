@@ -2,7 +2,8 @@ const BUILD_TAG = "mk-8315";
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Header from "@/components/Header";
+import Providers from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,18 +15,15 @@ export const metadata: Metadata = {
   description: "Tìm đồ thất lạc trong trường PTIT",
 };
 
+// Không gọi auth() ở đây: đọc cookie sẽ biến mọi trang thành dynamic, mất SSG.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" data-build={BUILD_TAG}>
       <body>
-        <header className="header">
-          <nav className="nav">
-            <Link href="/" className="brand">PTIT Found</Link>
-            <Link href="/">Trang chủ</Link>
-            <Link href="/posts">Tin đăng</Link>
-          </nav>
-        </header>
-        <main className="container">{children}</main>
+        <Providers>
+          <Header />
+          <main className="container">{children}</main>
+        </Providers>
       </body>
     </html>
   );
